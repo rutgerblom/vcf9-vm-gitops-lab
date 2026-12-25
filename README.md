@@ -17,7 +17,7 @@ Companion repo for the blog post on [rutgerblom.com](https://rutgerblom.com)
 
 ## Using it in your own lab
 
-1. Replace `kubevm-lab-hth89` with your own namespace name. VCF Automation
+1. Replace `kubevm-lab-n2j2y` with your own namespace name. VCF Automation
    adds a random suffix when it creates the namespace.
 2. Set `imageName` to an image from `kubectl get vmi` and `storageClass` to the
    storage class assigned in your namespace class.

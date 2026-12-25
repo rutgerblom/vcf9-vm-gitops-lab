@@ -2,7 +2,7 @@ apiVersion: vmoperator.vmware.com/v1alpha5
 kind: VirtualMachineService
 metadata:
   name: web01-lb
-  namespace: kubevm-lab-hth89
+  namespace: kubevm-lab-n2j2y
 spec:
   type: LoadBalancer
   selector:

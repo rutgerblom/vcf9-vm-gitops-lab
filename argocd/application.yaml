@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: kubevm-lab
-  namespace: kubevm-lab-hth89
+  namespace: kubevm-lab-n2j2y
 spec:
   project: default
   source:
@@ -10,8 +10,8 @@ spec:
     targetRevision: main
     path: vms
   destination:
-    server: https://kubernetes.default.svc/?context=kubevm-lab-hth89
-    namespace: kubevm-lab-hth89
+    name: kubevm-lab-n2j2y
+    namespace: kubevm-lab-n2j2y
   syncPolicy:
     automated:
       prune: true
