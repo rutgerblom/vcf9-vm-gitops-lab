@@ -10,6 +10,16 @@ spec:
         matchLabels:
           app: web01
   rules:
+    - name: allow-client01-http
+      direction: In
+      action: Allow
+      sources:
+        - vmSelector:
+            matchLabels:
+              app: client01
+      ports:
+        - protocol: TCP
+          port: 80
     - name: drop-inbound
       direction: In
       action: Drop
