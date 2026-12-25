@@ -1,0 +1,159 @@
+# Lets Argo CD manage SecurityPolicy objects from Git.
+#
+# The GitOps service in VCF Automation excludes the whole crd.nsx.vmware.com
+# group by default. This list is that default (VCF 9.1.2, Argo CD 3.4.4), with
+# one change: the NSX entry names every kind except SecurityPolicy.
+#
+# This is a patch, not a complete manifest. It replaces the exclusion list on
+# the ArgoCD object and leaves the other settings alone:
+#
+#   kubectl patch argocd argocd -n [namespace] --type merge \
+#     --patch-file argocd/argocd-exclusions.yaml
+#
+# Compare it with the default list again when you upgrade the service.
+spec:
+  resourceConfig:
+    exclusions:
+      - apiGroups:
+          - ""
+          - discovery.k8s.io
+        kinds:
+          - EndpointSlice
+          - Endpoints
+      - apiGroups:
+          - ""
+          - events.k8s.io
+        kinds:
+          - Event
+      - apiGroups:
+          - acme.cert-manager.io
+        kinds:
+          - Challenge
+          - Order
+      - apiGroups:
+          - appplatform.vmware.com
+      - apiGroups:
+          - appplatform.wcp.vmware.com
+      - apiGroups:
+          - authentication.k8s.io
+          - authorization.k8s.io
+        kinds:
+          - SelfSubjectReview
+          - TokenReview
+          - LocalSubjectAccessReview
+          - SelfSubjectAccessReview
+          - SelfSubjectRulesReview
+          - SubjectAccessReview
+      - apiGroups:
+          - bootstrap.cluster.x-k8s.io
+      - apiGroups:
+          - cert-manager.io
+        kinds:
+          - CertificateRequest
+      - apiGroups:
+          - certificates.k8s.io
+        kinds:
+          - CertificateSigningRequest
+      - apiGroups:
+          - cilium.io
+        kinds:
+          - CiliumIdentity
+          - CiliumEndpoint
+          - CiliumEndpointSlice
+      - apiGroups:
+          - cli.tanzu.vmware.com
+      - apiGroups:
+          - cli.vmware.com
+      - apiGroups:
+          - clientsecret.supervisor.pinniped.dev
+      - apiGroups:
+          - cni.kubernetes.vmware.com
+      - apiGroups:
+          - cns.vmware.com
+      - apiGroups:
+          - config.supervisor.pinniped.dev
+      - apiGroups:
+          - config.vcf.vmware.com
+      - apiGroups:
+          - coordination.k8s.io
+        kinds:
+          - Lease
+      # Changed from the default: SecurityPolicy is left out on purpose.
+      - apiGroups:
+          - crd.nsx.vmware.com
+        kinds:
+          - AddressBinding
+          - IPAddressAllocation
+          - IPBlocksInfo
+          - NetworkInfo
+          - StaticRoute
+          - Subnet
+          - SubnetConnectionBindingMap
+          - SubnetIPReservation
+          - SubnetPort
+          - SubnetSet
+          - VPCNetworkConfiguration
+      - apiGroups:
+          - encryption.vmware.com
+      - apiGroups:
+          - groupsnapshot.storage.k8s.io
+        kinds:
+          - VolumeGroupSnapshot
+      - apiGroups:
+          - iaas.vmware.com
+      - apiGroups:
+          - idp.supervisor.pinniped.dev
+      - apiGroups:
+          - imagecontroller.vmware.com
+      - apiGroups:
+          - imageregistry.vmware.com
+      - apiGroups:
+          - infra.vmware.com
+      - apiGroups:
+          - infrastructure.cluster.vmware.com
+      - apiGroups:
+          - installers.tmc.cloud.vmware.com
+      - apiGroups:
+          - internal.packaging.carvel.dev
+      - apiGroups:
+          - kyverno.io
+          - reports.kyverno.io
+          - wgpolicyk8s.io
+        kinds:
+          - PolicyReport
+          - ClusterPolicyReport
+          - EphemeralReport
+          - ClusterEphemeralReport
+          - AdmissionReport
+          - ClusterAdmissionReport
+          - BackgroundScanReport
+          - ClusterBackgroundScanReport
+          - UpdateRequest
+      - apiGroups:
+          - mobility-operator.vmware.com
+      - apiGroups:
+          - netoperator.vmware.com
+      - apiGroups:
+          - nsx.vmware.com
+      - apiGroups:
+          - os.kubernetes.vmware.com
+      - apiGroups:
+          - psp.wcp.vmware.com
+      - apiGroups:
+          - rbac.iaas.vmware.com
+      - apiGroups:
+          - run.tanzu.vmware.com
+      - apiGroups:
+          - snapshot.storage.k8s.io
+        kinds:
+          - VolumeSnapshot
+      - apiGroups:
+          - storage.k8s.io
+        kinds:
+          - CSIStorageCapacity
+      - apiGroups:
+          - topology.tanzu.vmware.com
+      - apiGroups:
+          - veleroappoperator.vmware.com
+      - apiGroups:
+          - vmware.infrastructure.cluster.x-k8s.io

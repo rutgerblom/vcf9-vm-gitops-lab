@@ -21,7 +21,9 @@ Companion repo for two articles on [rutgerblom.com](https://rutgerblom.com):
 | `vms/web01-firewall.yaml` | vDefend firewall policy (`SecurityPolicy`) that blocks all inbound traffic to `web01` | Yes |
 | `vms/client01.yaml`, `vms/client02.yaml` | Two small VMs that test the firewall policy | Yes |
 | `policies/` | Kyverno policy, checked with the Kyverno CLI before merge | No |
-| `argocd/` | The Argo CD Application that points at `vms/` | No |
+| `argocd/application.yaml` | The Argo CD Application that points at `vms/` | No |
+| `argocd/argocd-exclusions.yaml` | Patch that lets Argo CD manage `SecurityPolicy` objects, which the GitOps service excludes by default | No |
+| `argocd/`, other files | Argo CD instance, RBAC and ManagedEntity for the Supervisor Service, used in the first article | No |
 
 ## Using it in your own lab
 
