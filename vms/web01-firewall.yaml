@@ -1,0 +1,15 @@
+apiVersion: crd.nsx.vmware.com/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: web01-firewall
+  namespace: kubevm-lab-n2j2y
+spec:
+  priority: 10
+  appliedTo:
+    - vmSelector:
+        matchLabels:
+          app: web01
+  rules:
+    - name: drop-inbound
+      direction: In
+      action: Drop
