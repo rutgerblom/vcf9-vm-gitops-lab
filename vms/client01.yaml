@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: client01-cloudinit
+  namespace: kubevm-lab-n2j2y
+stringData:
+  user-data: |
+    #cloud-config
+    hostname: client01
+    users:
+      - name: rutger
+        sudo: ALL=(ALL) NOPASSWD:ALL
+        shell: /bin/bash
+        ssh_authorized_keys:
+          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN75aO5bEyPzMPxEQbhMECd6daX1ss1r6f40N0CPID6V kubevm-lab
+    packages:
+      - curl
+---
+apiVersion: vmoperator.vmware.com/v1alpha5
+kind: VirtualMachine
+metadata:
+  name: client01
+  namespace: kubevm-lab-n2j2y
+  labels:
+    expires-on: "2027-03-31"
+    app: client01
+spec:
+  className: best-effort-small
+  imageName: vmi-616a9ce72f73374eb
+  storageClass: vsan-esa-auto-raid-policy
+  powerState: PoweredOn
+  bootstrap:
+    cloudInit:
+      rawCloudConfig:
+        name: client01-cloudinit
+        key: user-data
+---
+apiVersion: vmoperator.vmware.com/v1alpha5
+kind: VirtualMachineService
+metadata:
+  name: client01-lb
+  namespace: kubevm-lab-n2j2y
+spec:
+  type: LoadBalancer
+  selector:
+    app: client01
+  ports:
+    - name: ssh
+      protocol: TCP
+      port: 22
+      targetPort: 22
